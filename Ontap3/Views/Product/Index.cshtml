@@ -1,0 +1,73 @@
+@model ProductPageModelView
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+
+<h2>Search</h2>
+
+<form>
+    <input type="text" name="searchString" placeholder="Search by product name..." />
+    <input type="submit" value="Search" />
+</form>
+
+<p>Sort</p>
+<a asp-action="Index" asp-route-sortOrder="">Tang dan</a>
+<a asp-action="Index" asp-route-sortOrder="desc">Giam dan</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Product Name
+            </th>
+            <th>
+                Price
+            </th>
+            <th>
+                Category
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Products) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.ProductName)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Price)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Category.CategoryName)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.ProductId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.ProductId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.ProductId">Delete</a>
+            </td>
+        </tr>
+}
+
+    </tbody>
+</table>
+<div>
+    
+    @if (Model.PageNumber > 1)
+    {
+        <a asp-action="Index" asp-route-pageNumber="@(Model.PageNumber - 1)" asp-route-seachString="@Model.SearchString" asp-route-sortOrder="@Model.SortOrder" >Previous</a>
+    }
+    Trang @Model.PageNumber/@Model.PageSize
+    @if (Model.PageNumber < Model.PageSize)
+    {
+        <a asp-action="Index" asp-route-pageNumber="@(Model.PageNumber + 1)" asp-route-searchString="@Model.SearchString" asp-route-sortOrder="@Model.SortOrder" >++++++++++Next</a>
+    }
+    
+</div>
